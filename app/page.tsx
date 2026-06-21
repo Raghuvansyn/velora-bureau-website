@@ -1,16 +1,22 @@
+import Nav from '@/components/Nav'
 import Hero from '@/components/Hero'
-import Capabilities from '@/components/Capabilities'
-import Portfolio from '@/components/Portfolio'
+import Marquee from '@/components/Marquee'
+import Services from '@/components/Services'
+import Work from '@/components/Work'
 import Process from '@/components/Process'
+import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
 
 export default function Page() {
   return (
-    <main className="w-full bg-background">
+    <main className="w-full" style={{ backgroundColor: '#080808', color: '#F0EDE8' }}>
+      <Nav />
       <Hero />
-      <Capabilities />
-      <Portfolio />
+      <Marquee />
+      <Services />
+      <Work />
       <Process />
+      <Contact />
       <Footer />
     </main>
   )

@@ -35,9 +35,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${dmMono.variable} bg-background`}
+      className={`${spaceGrotesk.variable} ${dmMono.variable}`}
+      style={{ backgroundColor: '#080808', color: '#F0EDE8' }}
     >
-      <body className="font-sans antialiased">
+      <body className="font-sans antialiased" style={{ backgroundColor: '#080808', color: '#F0EDE8' }}>
         <LayoutClient />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
