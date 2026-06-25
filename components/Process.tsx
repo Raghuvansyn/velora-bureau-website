@@ -72,10 +72,11 @@ export default function Process() {
   return (
     <section
       ref={containerRef}
-      className="relative w-full min-h-screen bg-background section-padding overflow-hidden vignette flex flex-col justify-center"
+      className="relative w-full min-h-screen section-padding overflow-hidden flex flex-col justify-center"
+      style={{ backgroundColor: '#FAFAF7' }}
     >
       {/* Counter */}
-      <div className="absolute top-12 left-12 font-mono text-sm text-secondary-text tracking-widest">
+      <div className="absolute top-12 left-12 font-mono text-sm tracking-widest" style={{ color: '#A87B2E' }}>
         {String(activeStep + 1).padStart(2, '0')} /{' '}
         {String(steps.length).padStart(2, '0')}
       </div>
@@ -97,17 +98,18 @@ export default function Process() {
             >
               {/* Step Label */}
               <div
-                className="font-mono text-xs md:text-sm text-accent mb-6 tracking-widest"
-                style={{ letterSpacing: '0.3em' }}
+                className="font-mono text-xs md:text-sm mb-6 tracking-widest"
+                style={{ letterSpacing: '0.3em', color: '#A87B2E' }}
               >
                 STEP {step.number}
               </div>
 
               {/* Step Title */}
               <h2
-                className="font-light text-foreground mb-4 leading-tight text-balance"
+                className="font-light mb-4 leading-tight text-balance"
                 style={{
                   fontSize: 'clamp(52px, 8vw, 120px)',
+                  color: '#1B1B1B',
                 }}
               >
                 {step.title}
@@ -115,14 +117,14 @@ export default function Process() {
 
               {/* Step Description */}
               <p
-                className="font-mono text-lg md:text-xl text-accent mb-8"
-                style={{ letterSpacing: '0.05em' }}
+                className="font-mono text-lg md:text-xl mb-8"
+                style={{ letterSpacing: '0.05em', color: '#C8A45C' }}
               >
                 {step.description}
               </p>
 
               {/* Step Details */}
-              <p className="text-secondary-text font-light leading-relaxed max-w-2xl text-lg">
+              <p className="font-light leading-relaxed max-w-2xl text-lg" style={{ color: '#666666' }}>
                 {step.details}
               </p>
             </div>
@@ -135,16 +137,44 @@ export default function Process() {
         <button
           onClick={handlePrev}
           disabled={activeStep === 0}
-          className="font-mono text-sm border border-secondary-text px-4 py-2 hover:border-accent hover:text-accent transition-colors disabled:opacity-30 disabled:cursor-not-allowed tracking-widest"
-          style={{ letterSpacing: '0.1em' }}
+          className="font-mono text-sm px-4 py-2 transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed tracking-widest"
+          style={{
+            letterSpacing: '0.1em',
+            color: activeStep === 0 ? '#E8E5DF' : '#1B1B1B',
+            border: `1px solid ${activeStep === 0 ? '#E8E5DF' : '#E8E5DF'}`,
+          }}
+          onMouseEnter={(e) => {
+            if (activeStep > 0) {
+              e.currentTarget.style.borderColor = '#C8A45C'
+              e.currentTarget.style.color = '#C8A45C'
+            }
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.borderColor = '#E8E5DF'
+            e.currentTarget.style.color = '#1B1B1B'
+          }}
         >
           ← PREV
         </button>
         <button
           onClick={handleNext}
           disabled={activeStep === steps.length - 1}
-          className="font-mono text-sm border border-secondary-text px-4 py-2 hover:border-accent hover:text-accent transition-colors disabled:opacity-30 disabled:cursor-not-allowed tracking-widest"
-          style={{ letterSpacing: '0.1em' }}
+          className="font-mono text-sm px-4 py-2 transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed tracking-widest"
+          style={{
+            letterSpacing: '0.1em',
+            color: activeStep === steps.length - 1 ? '#E8E5DF' : '#1B1B1B',
+            border: `1px solid ${activeStep === steps.length - 1 ? '#E8E5DF' : '#E8E5DF'}`,
+          }}
+          onMouseEnter={(e) => {
+            if (activeStep < steps.length - 1) {
+              e.currentTarget.style.borderColor = '#C8A45C'
+              e.currentTarget.style.color = '#C8A45C'
+            }
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.borderColor = '#E8E5DF'
+            e.currentTarget.style.color = '#1B1B1B'
+          }}
         >
           NEXT →
         </button>

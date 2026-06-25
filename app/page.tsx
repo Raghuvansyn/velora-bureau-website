@@ -9,7 +9,7 @@ import Footer from '@/components/Footer'
 
 export default function Page() {
   return (
-    <main className="w-full" style={{ backgroundColor: '#080808', color: '#F0EDE8' }}>
+    <main className="w-full" style={{ backgroundColor: '#FAFAF7', color: '#1B1B1B' }}>
       <Nav />
       <Hero />
       <Marquee />

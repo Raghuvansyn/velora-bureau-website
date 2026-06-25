@@ -53,17 +53,35 @@ export default function Services() {
 
     const ctx = gsap.context(() => {
       rowsRef.current.forEach((row, index) => {
+        // Scroll-triggered fade in
         gsap.from(row, {
-          y: 40,
+          y: 50,
           opacity: 0,
           scrollTrigger: {
             trigger: row,
             start: 'top 85%',
             markers: false,
           },
-          duration: 0.8,
-          delay: index * 0.08,
-          ease: 'power4.out',
+          duration: 1,
+          delay: index * 0.1,
+          ease: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        })
+
+        // Hover animation setup
+        row.addEventListener('mouseenter', () => {
+          gsap.to(row, {
+            x: 8,
+            duration: 0.6,
+            ease: 'power2.out',
+          })
+        })
+
+        row.addEventListener('mouseleave', () => {
+          gsap.to(row, {
+            x: 0,
+            duration: 0.6,
+            ease: 'power2.out',
+          })
         })
       })
     }, containerRef)
@@ -72,19 +90,19 @@ export default function Services() {
   }, [])
 
   return (
-    <section id="services" ref={containerRef} className="w-full py-20 px-8 md:px-12" style={{ backgroundColor: '#080808' }}>
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-16">
+    <section id="services" ref={containerRef} className="w-full py-32 px-8 md:px-16" style={{ backgroundColor: '#FAFAF7' }}>
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-24">
           <div
             className="font-mono text-xs mb-6"
-            style={{ letterSpacing: '0.35em', color: '#C9A96E' }}
+            style={{ letterSpacing: '0.35em', color: '#A87B2E' }}
           >
             What we do
           </div>
 
           <h2
             className="font-light mb-8"
-            style={{ fontSize: 'clamp(40px, 6vw, 80px)', lineHeight: 1.2, color: '#F0EDE8' }}
+            style={{ fontSize: 'clamp(40px, 6vw, 80px)', lineHeight: 1.2, color: '#1B1B1B' }}
           >
             Seven disciplines.
             <br />
@@ -93,51 +111,51 @@ export default function Services() {
 
           <p
             className="font-light max-w-xl"
-            style={{ fontSize: '15px', lineHeight: '1.8', color: '#5A5A5A' }}
+            style={{ fontSize: '15px', lineHeight: '1.8', color: '#666666' }}
           >
             Strategy to execution — we own the full creative-to-growth stack so nothing falls between vendors.
           </p>
         </div>
 
-        <div style={{ borderTop: '1px solid #1E1E1E' }}>
+        <div style={{ borderTop: '1px solid #E8E5DF' }}>
           {servicesData.map((service, index) => (
             <div
               key={service.index}
               ref={(el) => {
                 if (el) rowsRef.current[index] = el
               }}
-              className="flex justify-between items-center py-7 transition-colors duration-300 cursor-pointer group"
+              className="flex justify-between items-center py-10 px-4 transition-all duration-300 cursor-pointer group"
               style={{
-                borderBottom: '1px solid #1E1E1E',
+                borderBottom: '1px solid #E8E5DF',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = '#0A0A0A'
+                e.currentTarget.style.backgroundColor = '#F5F3EF'
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.backgroundColor = 'transparent'
               }}
             >
               <div className="flex items-start gap-8">
-                <div className="font-mono text-xs" style={{ letterSpacing: '0.08em', color: '#5A5A5A' }}>
+                <div className="font-mono text-xs" style={{ letterSpacing: '0.08em', color: '#A87B2E' }}>
                   {service.index}
                 </div>
                 <h3
                   className="font-light transition-colors duration-300"
                   style={{
                     fontSize: 'clamp(28px, 4vw, 52px)',
-                    color: '#F0EDE8',
+                    color: '#1B1B1B',
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = '#C9A96E')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = '#F0EDE8')}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = '#C8A45C')}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = '#1B1B1B')}
                 >
                   {service.name}
                 </h3>
               </div>
               <div
                 className="transition-colors duration-300"
-                style={{ fontSize: '20px', color: '#1E1E1E' }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = '#C9A96E')}
-                onMouseLeave={(e) => (e.currentTarget.style.color = '#1E1E1E')}
+                style={{ fontSize: '20px', color: '#E8E5DF' }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = '#C8A45C')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = '#E8E5DF')}
               >
                 →
               </div>
@@ -145,16 +163,16 @@ export default function Services() {
           ))}
         </div>
 
-        <div className="mt-12 p-12" style={{ backgroundColor: '#0F0F0F', border: '1px solid #1E1E1E' }}>
+        <div className="mt-20 p-14" style={{ backgroundColor: '#FFFFFF', border: '1px solid #E8E5DF' }}>
           <h3
             className="font-light mb-4"
-            style={{ fontSize: 'clamp(28px, 4vw, 52px)', color: '#F0EDE8' }}
+            style={{ fontSize: 'clamp(28px, 4vw, 52px)', color: '#1B1B1B' }}
           >
             Everything, in-house.
           </h3>
           <p
             className="font-light"
-            style={{ fontSize: '15px', lineHeight: '1.8', color: '#5A5A5A' }}
+            style={{ fontSize: '15px', lineHeight: '1.8', color: '#666666' }}
           >
             One team, one standard, one invoice.
           </p>
