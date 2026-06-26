@@ -23,8 +23,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'dark',
-  themeColor: [{ color: '#080808' }],
+  colorScheme: 'light',
+  themeColor: [{ color: '#FAFAF7' }],
 }
 
 export default function RootLayout({
@@ -36,9 +36,9 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${spaceGrotesk.variable} ${dmMono.variable}`}
-      style={{ backgroundColor: '#080808', color: '#F0EDE8' }}
+      style={{ backgroundColor: '#FAFAF7', color: '#1B1B1B' }}
     >
-      <body className="font-sans antialiased" style={{ backgroundColor: '#080808', color: '#F0EDE8' }}>
+      <body className="font-sans antialiased" style={{ backgroundColor: '#FAFAF7', color: '#1B1B1B' }}>
         <LayoutClient />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
