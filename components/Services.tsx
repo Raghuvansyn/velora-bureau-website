@@ -124,7 +124,7 @@ export default function Services() {
               ref={(el) => {
                 if (el) rowsRef.current[index] = el
               }}
-              className="flex justify-between items-center py-10 px-4 transition-all duration-300 cursor-pointer group"
+              className="relative flex justify-between items-center py-12 px-6 transition-all duration-500 cursor-pointer group overflow-hidden"
               style={{
                 borderBottom: '1px solid #E8E5DF',
               }}
@@ -135,25 +135,43 @@ export default function Services() {
                 e.currentTarget.style.backgroundColor = 'transparent'
               }}
             >
-              <div className="flex items-start gap-8">
-                <div className="font-mono text-xs" style={{ letterSpacing: '0.08em', color: '#A87B2E' }}>
+              {/* Animated left border on hover */}
+              <div
+                className="absolute left-0 top-0 w-1 h-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                style={{ background: 'linear-gradient(180deg, #C8A45C 0%, transparent 100%)' }}
+              ></div>
+
+              <div className="flex items-start gap-6 flex-1 relative z-10">
+                <div 
+                  className="font-mono text-xs font-semibold transition-all duration-300" 
+                  style={{ letterSpacing: '0.12em', color: '#A87B2E' }}
+                >
                   {service.index}
                 </div>
-                <h3
-                  className="font-light transition-colors duration-300"
-                  style={{
-                    fontSize: 'clamp(28px, 4vw, 52px)',
-                    color: '#1B1B1B',
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = '#C8A45C')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = '#1B1B1B')}
-                >
-                  {service.name}
-                </h3>
+                <div className="flex-1">
+                  <h3
+                    className="font-light transition-all duration-300"
+                    style={{
+                      fontSize: 'clamp(28px, 4vw, 52px)',
+                      color: '#1B1B1B',
+                      lineHeight: 1.2,
+                    }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = '#C8A45C')}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = '#1B1B1B')}
+                  >
+                    {service.name}
+                  </h3>
+                  <p
+                    className="font-light mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500 max-w-lg"
+                    style={{ fontSize: '13px', color: '#666666', lineHeight: '1.6' }}
+                  >
+                    {service.description}
+                  </p>
+                </div>
               </div>
               <div
-                className="transition-colors duration-300"
-                style={{ fontSize: '20px', color: '#E8E5DF' }}
+                className="flex-shrink-0 transition-all duration-300 transform group-hover:translate-x-2"
+                style={{ fontSize: '24px', color: '#E8E5DF' }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = '#C8A45C')}
                 onMouseLeave={(e) => (e.currentTarget.style.color = '#E8E5DF')}
               >

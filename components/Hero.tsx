@@ -189,21 +189,27 @@ export default function Hero() {
           {/* Right: CTA */}
           <div
             ref={ctaRef}
-            className="font-mono text-xs px-6 py-3 border transition-all duration-500 button-premium relative overflow-hidden group"
+            className="font-mono text-xs px-7 py-3 border transition-all duration-500 button-premium relative overflow-hidden group"
             style={{
               color: '#1B1B1B',
               borderColor: '#E8E5DF',
               cursor: 'pointer',
+              letterSpacing: '0.08em',
+              fontWeight: 500,
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.borderColor = '#C8A45C'
               e.currentTarget.style.backgroundColor = '#F5F3EF'
               e.currentTarget.style.color = '#C8A45C'
+              e.currentTarget.style.boxShadow = '0 8px 24px rgba(200, 164, 92, 0.12)'
+              e.currentTarget.style.transform = 'translateY(-2px)'
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.borderColor = '#E8E5DF'
               e.currentTarget.style.backgroundColor = 'transparent'
               e.currentTarget.style.color = '#1B1B1B'
+              e.currentTarget.style.boxShadow = 'none'
+              e.currentTarget.style.transform = 'translateY(0)'
             }}
           >
             Start a project →
