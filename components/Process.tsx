@@ -72,112 +72,99 @@ export default function Process() {
   return (
     <section
       ref={containerRef}
-      className="relative w-full min-h-screen section-padding overflow-hidden flex flex-col justify-center"
+      className="relative w-full py-24 px-6 md:px-12 lg:px-16"
       style={{ backgroundColor: '#FAFAF7' }}
     >
-      {/* Counter */}
-      <div className="absolute top-12 left-12 font-mono text-sm tracking-widest" style={{ color: '#A87B2E' }}>
-        {String(activeStep + 1).padStart(2, '0')} /{' '}
-        {String(steps.length).padStart(2, '0')}
-      </div>
+      <div className="max-w-7xl mx-auto">
+        {/* Section Header */}
+        <div className="mb-20">
+          <div
+            className="font-mono text-xs mb-6 inline-block"
+            style={{ letterSpacing: '0.2em', color: '#A87B2E' }}
+          >
+            Process
+          </div>
 
-      {/* Slider Container */}
-      <div className="flex-1 flex items-center overflow-hidden">
-        <div
-          ref={sliderRef}
-          className="flex w-full"
-          style={{
-            transform: `translateX(${-activeStep * 100}%)`,
-            transition: 'transform 0.9s cubic-bezier(0.77, 0, 0.175, 1)',
-          }}
-        >
+          <h2
+            className="font-light mb-6"
+            style={{ fontSize: 'clamp(44px, 7vw, 84px)', lineHeight: 1.15, color: '#1B1B1B', letterSpacing: '-0.01em' }}
+          >
+            Our methodology.
+          </h2>
+
+          <p
+            className="font-light max-w-2xl"
+            style={{ fontSize: '18px', lineHeight: '1.8', color: '#666666' }}
+          >
+            From discovery through execution, we follow a proven process designed for premium results.
+          </p>
+        </div>
+
+        {/* Process Steps Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           {steps.map((step, index) => (
             <div
               key={index}
-              className="w-full h-full flex-shrink-0 px-8 md:px-16 flex flex-col justify-center"
+              className="relative p-10 transition-all duration-500 cursor-pointer group h-full flex flex-col"
+              style={{
+                backgroundColor: '#FFFFFF',
+                border: '1px solid #E8E5DF',
+                borderRadius: '8px',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = '#C8A45C'
+                e.currentTarget.style.boxShadow = '0 12px 32px rgba(200, 164, 92, 0.12)'
+                e.currentTarget.style.transform = 'translateY(-4px)'
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = '#E8E5DF'
+                e.currentTarget.style.boxShadow = 'none'
+                e.currentTarget.style.transform = 'translateY(0)'
+              }}
             >
-              {/* Step Label */}
-              <div
-                className="font-mono text-xs md:text-sm mb-6 tracking-widest"
-                style={{ letterSpacing: '0.3em', color: '#A87B2E' }}
+              {/* Step Number */}
+              <div 
+                className="font-mono text-4xl font-light mb-4 transition-all duration-300" 
+                style={{ color: '#E8E5DF', letterSpacing: '0.05em' }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = '#C8A45C')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = '#E8E5DF')}
               >
-                STEP {step.number}
+                {step.number}
               </div>
 
               {/* Step Title */}
-              <h2
-                className="font-light mb-4 leading-tight text-balance"
+              <h3
+                className="font-light transition-all duration-300 mb-3"
                 style={{
-                  fontSize: 'clamp(52px, 8vw, 120px)',
+                  fontSize: 'clamp(24px, 3vw, 32px)',
                   color: '#1B1B1B',
+                  lineHeight: 1.3,
+                  letterSpacing: '0.02em',
                 }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = '#C8A45C')}
+                onMouseLeave={(e) => (e.currentTarget.style.color = '#1B1B1B')}
               >
                 {step.title}
-              </h2>
+              </h3>
 
-              {/* Step Description */}
+              {/* Step Tagline */}
               <p
-                className="font-mono text-lg md:text-xl mb-8"
-                style={{ letterSpacing: '0.05em', color: '#C8A45C' }}
+                className="font-mono text-sm mb-4 transition-colors duration-300"
+                style={{ fontSize: '14px', color: '#666666', letterSpacing: '0.05em' }}
               >
                 {step.description}
               </p>
 
               {/* Step Details */}
-              <p className="font-light leading-relaxed max-w-2xl text-lg" style={{ color: '#666666' }}>
+              <p
+                className="font-light flex-grow transition-colors duration-300"
+                style={{ fontSize: '15px', color: '#999999', lineHeight: '1.8' }}
+              >
                 {step.details}
               </p>
             </div>
           ))}
         </div>
-      </div>
-
-      {/* Navigation Arrows */}
-      <div className="absolute bottom-12 right-12 flex gap-6">
-        <button
-          onClick={handlePrev}
-          disabled={activeStep === 0}
-          className="font-mono text-sm px-4 py-2 transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed tracking-widest"
-          style={{
-            letterSpacing: '0.1em',
-            color: activeStep === 0 ? '#E8E5DF' : '#1B1B1B',
-            border: `1px solid ${activeStep === 0 ? '#E8E5DF' : '#E8E5DF'}`,
-          }}
-          onMouseEnter={(e) => {
-            if (activeStep > 0) {
-              e.currentTarget.style.borderColor = '#C8A45C'
-              e.currentTarget.style.color = '#C8A45C'
-            }
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.borderColor = '#E8E5DF'
-            e.currentTarget.style.color = '#1B1B1B'
-          }}
-        >
-          ← PREV
-        </button>
-        <button
-          onClick={handleNext}
-          disabled={activeStep === steps.length - 1}
-          className="font-mono text-sm px-4 py-2 transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed tracking-widest"
-          style={{
-            letterSpacing: '0.1em',
-            color: activeStep === steps.length - 1 ? '#E8E5DF' : '#1B1B1B',
-            border: `1px solid ${activeStep === steps.length - 1 ? '#E8E5DF' : '#E8E5DF'}`,
-          }}
-          onMouseEnter={(e) => {
-            if (activeStep < steps.length - 1) {
-              e.currentTarget.style.borderColor = '#C8A45C'
-              e.currentTarget.style.color = '#C8A45C'
-            }
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.borderColor = '#E8E5DF'
-            e.currentTarget.style.color = '#1B1B1B'
-          }}
-        >
-          NEXT →
-        </button>
       </div>
     </section>
   )
